@@ -40,6 +40,10 @@ export default async function AdminLayout({
                     <p className="text-xs text-gray-500">Kindergarten Management</p>
                 </div>
                 <nav className="p-4 space-y-2">
+                    <Link href="/" className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors border-b mb-4">
+                        <LayoutDashboard size={20} className="text-orange-400 rotate-180" />
+                        View Main Site
+                    </Link>
                     <Link href="/dashboard" className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-600 rounded-lg transition-colors">
                         <LayoutDashboard size={20} />
                         Dashboard

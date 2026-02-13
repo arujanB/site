@@ -49,6 +49,7 @@ insert into site_info (name, description) values ('Kindergarten Name', 'Welcome 
 create table categories (
   id uuid default uuid_generate_v4() primary key,
   name text not null,
+  order_index integer default 0,
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
@@ -71,6 +72,7 @@ create table documents (
   file_url text not null,
   file_type text, -- 'pdf', 'doc', 'pptx'
   category_id uuid references categories(id) on delete set null,
+  order_index integer default 0,
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 

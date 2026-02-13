@@ -2,11 +2,11 @@
 import Link from 'next/link'
 import { login, signup } from '../auth/actions'
 
-export default function LoginPage({
-    searchParams,
-}: {
-    searchParams: { message: string }
+export default async function LoginPage(props: {
+    searchParams: Promise<{ message: string }>
 }) {
+    const searchParams = await props.searchParams;
+
     return (
         <div className="flex-1 flex flex-col w-full px-8 sm:max-w-md justify-center gap-2 mx-auto min-h-screen bg-orange-50">
             <Link
